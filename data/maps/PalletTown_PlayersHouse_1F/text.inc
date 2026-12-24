@@ -64,6 +64,7 @@ PalletTown_PlayersHouse_1F_Text_MomBagFull::
     .string "and come talk to me again.$"
 
 PalletTown_PlayersHouse_1F_Text_MomEnjoyTheIslands::
-    .string "Use them on the ferry at VERMILION.\n"
+    .string "With a RAINBOW PASS, you can use\n"
+    .string "them on the ferry at VERMILION.\p"
     .string "Have fun, but be safe!$"
 

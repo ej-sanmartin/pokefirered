@@ -460,6 +460,7 @@ gSpecials::
 	def_special HasKantoDexWithoutTrades
 	def_special SetMewAboveGrass
 	def_special DestroyMewEmergingGrassSprite
+	def_special ResetUncaughtLegendaries
 .ifdef DEBUG_SHORTCUT
 	def_special DebugCompleteKantoDex
 .endif

@@ -32,6 +32,7 @@
 #include "naming_screen.h"
 #include "party_menu.h"
 #include "dynamic_placeholder_text_util.h"
+#include "roamer.h"
 #include "new_menu_helpers.h"
 #include "constants/songs.h"
 #include "constants/items.h"
@@ -2552,4 +2553,34 @@ static void Task_WingFlapSound(u8 taskId)
     }
     if (data[0] == gSpecialVar_0x8004 - 1)
         DestroyTask(taskId);
+}
+
+// Mod: brings back every legendary that was never caught, so knocking one
+// out does not lose it for good. Runs on each Hall of Fame entry. Lugia,
+// Ho-Oh and Deoxys are reset by EventScript_ResetLegendaries itself.
+// No params, no return value.
+void ResetUncaughtLegendaries(void)
+{
+    static const struct
+    {
+        u16 species;
+        u16 foughtFlag;
+    } sLegendaries[] =
+    {
+        {SPECIES_ARTICUNO, FLAG_FOUGHT_ARTICUNO},
+        {SPECIES_ZAPDOS,   FLAG_FOUGHT_ZAPDOS},
+        {SPECIES_MOLTRES,  FLAG_FOUGHT_MOLTRES},
+        {SPECIES_MEWTWO,   FLAG_FOUGHT_MEWTWO},
+        {SPECIES_MEW,      FLAG_FOUGHT_MEW},
+    };
+    u32 i;
+    u16 dexNum;
+
+    for (i = 0; i < ARRAY_COUNT(sLegendaries); i++)
+    {
+        dexNum = SpeciesToNationalPokedexNum(sLegendaries[i].species);
+        if (!GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT))
+            FlagClear(sLegendaries[i].foughtFlag);
+    }
+    ReviveUncaughtRoamers();
 }

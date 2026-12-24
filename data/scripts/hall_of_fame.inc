@@ -15,6 +15,8 @@ EventScript_ResetLegendaries::
 	clearflag FLAG_LUGIA_FLEW_AWAY
 	clearflag FLAG_HO_OH_FLEW_AWAY
 	clearflag FLAG_DEOXYS_FLEW_AWAY
+	@ Mod: the other legendaries come back too if they were never caught
+	special ResetUncaughtLegendaries
 	return
 
 EventScript_ResetEliteFourEnd::

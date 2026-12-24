@@ -588,6 +588,7 @@ static const u8 sSeviiMapsecs[3][30] = {
         MAPSEC_SCUFIB_CHAMBER,
         MAPSEC_RIXY_CHAMBER,
         MAPSEC_VIAPOIS_CHAMBER,
+        MAPSEC_FARAWAY_ISLAND, // Mod: unmapped, out in open water
         MAPSEC_NONE
     }
 };

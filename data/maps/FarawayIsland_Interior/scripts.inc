@@ -24,8 +24,8 @@ FarawayIsland_Interior_EventScript_SetMewAboveGrass::
 	special SetMewAboveGrass
 	return
 
-@ Follows the official legendary encounters (e.g. Articuno): Mew is gone for
-@ good once it is caught or knocked out, but returns after it flees.
+@ Mew is gone once caught and returns after it flees. A knocked out Mew comes
+@ back after the next Hall of Fame (see ResetUncaughtLegendaries).
 FarawayIsland_Interior_OnResume::
 	call_if_set FLAG_SYS_SPECIAL_WILD_BATTLE, FarawayIsland_Interior_EventScript_TryRemoveMew
 	end

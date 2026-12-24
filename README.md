@@ -39,6 +39,11 @@ It keeps the original story and adds the following.
   complete Kanto Pokédex (150 without Mew, one Hitmon allowed), and the
   Vermilion ferry then sails to Faraway Island. Mew plays hide-and-seek in
   the grass and can flee. Ported from Emerald, including its music
+- Legendaries are never lost for good: any that was knocked out without being
+  caught comes back after the next Hall of Fame
+- **Eevee** evolves into Espeon with a Sun Stone and Umbreon with a Moon Stone
+- **Altering Cave** (Six Island) holds Mareep, Aipom, Pineco, Shuckle,
+  Teddiursa, Houndour, Stantler, and Smeargle together, plus Zubat
 
 ## Test build
 

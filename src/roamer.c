@@ -2,6 +2,7 @@
 #include "random.h"
 #include "overworld.h"
 #include "field_specials.h"
+#include "pokedex.h"
 #include "constants/maps.h"
 #include "constants/region_map_sections.h"
 
@@ -145,6 +146,25 @@ void InitRoamer(void)
     ClearRoamerData();
     for (i = 0; i < NUM_ROAMERS; i++)
         CreateInitialRoamerMon(i);
+}
+
+// Mod: releases again any beast that was knocked out before being caught.
+// Does nothing until InitRoamer has run. No params, no return value.
+void ReviveUncaughtRoamers(void)
+{
+    u8 i;
+    u16 dexNum;
+
+    if (GetRoamer(0)->species == SPECIES_NONE)
+        return;
+
+    for (i = 0; i < NUM_ROAMERS; i++)
+    {
+        dexNum = SpeciesToNationalPokedexNum(GetRoamerSpecies(i));
+        if (!GetRoamer(i)->active
+         && !GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT))
+            CreateInitialRoamerMon(i);
+    }
 }
 
 void UpdateLocationHistoryForRoamer(void)

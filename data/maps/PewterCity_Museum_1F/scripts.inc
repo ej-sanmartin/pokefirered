@@ -149,6 +149,10 @@ PewterCity_Museum_1F_EventScript_OldAmberScientist::
 	setflag FLAG_GOT_OLD_AMBER
 	removeobject LOCALID_OLD_AMBER
 	giveitem_msg PewterCity_Museum_1F_Text_ReceivedOldAmberFromMan, ITEM_OLD_AMBER, 1, MUS_OBTAIN_KEY_ITEM
+	@ Mod: only carry on to the prize when it is earned, so the scientist
+	@ does not ask to have the amber checked right after handing it over.
+	goto_if_unset FLAG_SYS_GAME_CLEAR, EventScript_ReleaseEnd
+	goto_if_unset FLAG_GOT_FOSSIL_FROM_MT_MOON, EventScript_ReleaseEnd
 	goto PewterCity_Museum_1F_EventScript_OldAmberScientistPrizeCheck
 	end
 
